@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | PlacePrep</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
     <link rel="stylesheet" href="../Frontend-css/dashboard.css">
+    <link rel="stylesheet" href="../Frontend-css/dashboard-extra.css">
 </head>
 
 <body>
@@ -17,11 +17,12 @@
             <div class="logo">PlacePrep</div>
             <nav class="menu">
                 <a href="dashboard.html" class="active">Dashboard</a>
-                <a href="#">Roadmap</a>
-                <a href="#">Practice</a>
-                <a href="#">Deadlines</a>
-                <a href="#">Mentor</a>
+                <a href="/app/student/roadmap">Roadmap</a>
+                <a href="/app/student/roadmap">Practice</a>
+                <a href="/app/student/deadlines">Deadlines</a>
+                <a href="/app/student/mentor">Mentor</a>
             </nav>
+            <button type="button" class="logout-btn" id="logout">Log out</button>
         </aside>
 
         <!-- Main content -->
@@ -29,117 +30,71 @@
 
             <header class="page-header">
                 <div>
-                    <h1>Hi, [Student Name]</h1>
-                    <p>Today's focus: Arrays and Aptitude</p>
+                    <h1 id="greeting">Hi</h1>
+                    <p id="focus">Loading your dashboard...</p>
+                    <span class="status-badge" id="statusBadge" hidden></span>
                 </div>
-                <div class="streak">Streak: <strong>7 days</strong></div>
+                <div class="streak">Streak: <strong id="streak">0 days</strong></div>
             </header>
+
+            <div class="notice-box error-box" id="loadError" hidden></div>
+
+            <div class="notice-box" id="setup" hidden>
+                <p><strong>Welcome!</strong> You have not chosen a target company yet.</p>
+                <p><a href="/app/student/select-company">Choose your company</a> and the portal will build your roadmap.</p>
+            </div>
+
+            <div class="notice-box" id="announcements" hidden>
+                <p><strong>Announcements</strong></p>
+            </div>
 
             <!-- Row 1: three stat cards -->
             <section class="stats">
                 <div class="stat-card">
                     <p class="stat-label">Target company</p>
-                    <p class="stat-value">[Company Name]</p>
-                    <a href="#">Change company</a>
+                    <p class="stat-value" id="companyName">-</p>
+                    <a href="/app/student/select-company">Change company</a>
                 </div>
 
                 <div class="stat-card">
                     <p class="stat-label">Overall progress</p>
-                    <p class="stat-value">42%</p>
-                    <div class="progress-bar" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100">
-                        <div class="progress-fill" style="width: 42%"></div>
+                    <p class="stat-value" id="overallPct">0%</p>
+                    <div class="progress-bar" id="overallBar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                        <div class="progress-fill" id="overallFill" style="width: 0%"></div>
                     </div>
                 </div>
 
                 <div class="stat-card">
                     <p class="stat-label">Weekly target</p>
-                    <p class="stat-value">9 / 15</p>
-                    <p class="stat-note">questions complete</p>
+                    <p class="stat-value" id="weekly">0 / 0</p>
+                    <p class="stat-note" id="weeklyNote">questions this week</p>
                 </div>
             </section>
 
             <!-- Row 2: two panels -->
             <section class="panels">
 
-                <div class="card skills">
+                <div class="card skills" id="skills">
                     <h2>Skill areas</h2>
-
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span>DSA</span>
-                            <span>38 / 120</span>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100">
-                            <div class="progress-fill" style="width: 32%"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span>Aptitude</span>
-                            <span>30 / 60</span>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
-                            <div class="progress-fill" style="width: 50%"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span>Development</span>
-                            <span>3 / 10</span>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">
-                            <div class="progress-fill" style="width: 30%"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span>Communication</span>
-                            <span>4 / 5</span>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
-                            <div class="progress-fill" style="width: 80%"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span>Resume</span>
-                            <span>0 / 1</span>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-                            <div class="progress-fill" style="width: 0%"></div>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="side-panels">
                     <div class="card deadlines">
                         <h2>Upcoming deadlines</h2>
-                        <ul class="deadline-list">
-                            <li class="deadline">
-                                <span>Arrays: 20 questions</span>
-                                <span class="deadline-badge urgent">2 days left</span>
-                            </li>
-                            <li class="deadline">
-                                <span>Aptitude mock test 1</span>
-                                <span class="deadline-badge">6 days left</span>
-                            </li>
-                        </ul>
+                        <ul class="deadline-list" id="deadlineList"></ul>
                     </div>
 
-                    <div class="card feedback">
+                    <div class="card feedback" id="feedbackBox">
                         <h2>Mentor feedback</h2>
-                        <p>Pay more attention to Linked Lists and share a draft of your resume this week.</p>
-                        <small>[Mentor Name], 1 day ago</small>
                     </div>
                 </div>
 
             </section>
         </main>
     </div>
+
+    <script src="../JavaScript/api.js"></script>
+    <script src="../JavaScript/dashboard.js"></script>
 </body>
 
 </html>

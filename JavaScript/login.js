@@ -1,8 +1,16 @@
+/* Login page: checks the details on the server (real login with a token) */
 const form = document.querySelector("#login-form");
 const errorMsg = document.querySelector("#error");
+const submitBtn = document.querySelector("#btn") || form.querySelector("button[type='submit']");
 
-form.addEventListener("submit", function (event) {
+// Already logged in? Go straight to your page.
+if (getToken() && getUser()) {
+    window.location.href = homeFor(getUser());
+}
+
+form.addEventListener("submit", async function (event) {
     event.preventDefault(); // stop the page from reloading
+    errorMsg.textContent = "";
 
     const role = document.querySelector('input[name="role"]:checked').value;
     const email = document.querySelector("#email").value.trim();
@@ -12,21 +20,24 @@ form.addEventListener("submit", function (event) {
         errorMsg.textContent = "Enter your email and password.";
         return;
     }
-
     if (password.length < 6) {
         errorMsg.textContent = "Password must be at least 6 characters.";
         return;
     }
 
-    // Only the student dashboard exists for now
-    if (role !== "student") {
-        errorMsg.textContent = "The " + role + " dashboard is coming soon.";
-        return;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Logging in...";
+    try {
+        const data = await api("/api/auth/login", {
+            method: "POST",
+            body: { email: email, password: password, role: role },
+            noRedirect: true
+        });
+        saveSession(data.token, data.user);
+        window.location.href = homeFor(data.user);
+    } catch (err) {
+        errorMsg.textContent = err.message;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Login";
     }
-
-    // Fake login: remember who logged in (never store the password)
-    localStorage.setItem("role", role);
-    localStorage.setItem("email", email);
-
-    window.location.href = "dashboard.html";
 });

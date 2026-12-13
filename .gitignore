@@ -1,0 +1,12 @@
+# packages (can be re-created with npm install)
+node_modules/
+
+# secrets: NEVER upload these
+.env
+
+# build output
+dist/
+
+# system files
+.DS_Store
+Thumbs.db
