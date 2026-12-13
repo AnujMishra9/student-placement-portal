@@ -48,9 +48,10 @@ the React pages (under `/app`) and the API (under `/api`). Because it is one ori
 the login token saved by the HTML login page is also used by the React pages.
 
 ## Get the code
-
+```
 git clone https://github.com/AnujMishra9/student-placement-portal.git
 cd student-placement-portal
+```
 
 ## How to run (Windows)
 
